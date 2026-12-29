@@ -75,9 +75,24 @@
   window.__PULSE_TOWN_UPDATE_LOADED__ = true;
 
   const SUBMITTED_KEY = 'pulse_application_submitted';
-
   let currentUser = null;
   let submitting = false;
+
+  // ป้องกัน localStorage ทำให้สคริปต์หยุด
+  const storage = {
+    get(key) {
+      try { return localStorage.getItem(key); }
+      catch (error) { console.warn('[PULSE TOWN] Storage:', error); return null; }
+    },
+    set(key, value) {
+      try { localStorage.setItem(key, value); return true; }
+      catch (error) { console.warn('[PULSE TOWN] Storage:', error); return false; }
+    },
+    remove(key) {
+      try { localStorage.removeItem(key); }
+      catch (error) { console.warn('[PULSE TOWN] Storage:', error); }
+    }
+  };
 
   function initPulseTown() {
     const form = document.getElementById('wlForm');
@@ -87,10 +102,7 @@
 
     if (!form && !status) return;
 
-    const fields = form
-      ? form.querySelectorAll('input, textarea')
-      : [];
-
+    const fields = form ? form.querySelectorAll('input, textarea') : [];
     const config = window.CONFIG || {};
 
     function showResult(message) {
@@ -98,15 +110,12 @@
     }
 
     async function safeApi(path, options = {}) {
-      // รองรับ API เดิมที่ประกาศเป็น window.api
       if (typeof window.api === 'function') {
         return await window.api(path, options);
       }
 
-      // รองรับ CONFIG เดิมที่ประกาศเป็นตัวแปร global
-      const baseUrl = config.API_BASE_URL || '';
-
-      const response = await fetch(baseUrl + path, {
+      const baseUrl = config.API_BASE_URL || window.location.origin;
+      const response = await fetch(baseUrl.replace(/\/$/, '') + path, {
         credentials: 'include',
         ...options,
         headers: {
@@ -191,7 +200,7 @@
 
     function restoreSubmittedApplication() {
       try {
-        const saved = JSON.parse(localStorage.getItem(SUBMITTED_KEY) || 'null');
+        const saved = JSON.parse(storage.get(SUBMITTED_KEY) || 'null');
 
         if (saved?.submitted) {
           if (section) section.style.display = 'none';
@@ -205,22 +214,14 @@
     fields.forEach(field => {
       if (!field.name) return;
 
-      try {
-        const key = 'pulse_draft_' + field.name;
-        const saved = localStorage.getItem(key);
+      const key = 'pulse_draft_' + field.name;
+      const saved = storage.get(key);
 
-        if (saved && !field.value) field.value = saved;
+      if (saved && !field.value) field.value = saved;
 
-        field.addEventListener('input', () => {
-          try {
-            localStorage.setItem(key, field.value);
-          } catch (error) {
-            console.warn('Draft error:', error);
-          }
-        });
-      } catch (error) {
-        console.warn('Draft error:', error);
-      }
+      field.addEventListener('input', () => {
+        storage.set(key, field.value);
+      });
     });
 
     const shop = document.querySelector('#shop .cards');
@@ -260,7 +261,7 @@
         }
 
         try {
-          const saved = JSON.parse(localStorage.getItem(SUBMITTED_KEY) || 'null');
+          const saved = JSON.parse(storage.get(SUBMITTED_KEY) || 'null');
 
           if (saved?.submitted) {
             if (section) section.style.display = 'none';
@@ -290,13 +291,13 @@
             throw new Error(response?.error || 'ระบบไม่ยืนยันการส่งใบสมัคร');
           }
 
-          localStorage.setItem(SUBMITTED_KEY, JSON.stringify({
+          storage.set(SUBMITTED_KEY, JSON.stringify({
             applicationId: response.applicationId || null,
             submitted: true
           }));
 
           fields.forEach(field => {
-            if (field.name) localStorage.removeItem('pulse_draft_' + field.name);
+            if (field.name) storage.remove('pulse_draft_' + field.name);
           });
 
           if (section) section.style.display = 'none';
@@ -310,7 +311,6 @@
         } catch (error) {
           showResult('ส่งใบสมัครไม่สำเร็จ: ' + error.message);
           console.error('[PULSE TOWN] Whitelist:', error);
-
         } finally {
           submitting = false;
           if (submitButton) submitButton.disabled = false;
