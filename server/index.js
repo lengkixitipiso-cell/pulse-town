@@ -18,7 +18,6 @@ const required = [
   'DISCORD_CLIENT_ID',
   'DISCORD_CLIENT_SECRET',
   'DISCORD_GUILD_ID',
-  'DISCORD_APPLICATION_CHANNEL_ID',
   'DISCORD_BOT_TOKEN',
   'SESSION_SECRET'
 ];
@@ -221,7 +220,6 @@ app.get('/auth/discord/callback', async (req, res) => {
       redirect_uri: redirectUri()
     });
 
-    // Exchange OAuth code for access token
     const tokenRes = await fetch(
       'https://discord.com/api/v10/oauth2/token',
       {
@@ -252,18 +250,13 @@ app.get('/auth/discord/callback', async (req, res) => {
     try {
       token = JSON.parse(tokenText);
     } catch {
-      console.error('Discord returned invalid token response');
-
       throw new Error('Invalid Discord token response');
     }
 
     if (!token.access_token) {
-      console.error('Discord token response missing access_token');
-
       throw new Error('Missing access token');
     }
 
-    // Get Discord user information
     const userRes = await fetch(
       'https://discord.com/api/v10/users/@me',
       {
@@ -287,13 +280,7 @@ app.get('/auth/discord/callback', async (req, res) => {
       );
     }
 
-    let user;
-
-    try {
-      user = JSON.parse(userText);
-    } catch {
-      throw new Error('Invalid Discord user response');
-    }
+    const user = JSON.parse(userText);
 
     if (!user.id || !user.username) {
       throw new Error('Discord user information incomplete');
@@ -398,7 +385,7 @@ app.get('/api/public', async (_req, res) => {
   }
 });
 
-// Submit Whitelist application
+// Submit Whitelist application through Cloudflare Worker
 app.post('/api/whitelist', requireSession, async (req, res) => {
   const {
     roblox,
@@ -445,102 +432,74 @@ app.post('/api/whitelist', requireSession, async (req, res) => {
     });
   }
 
-  if (
-    !process.env.DISCORD_BOT_TOKEN ||
-    !process.env.DISCORD_APPLICATION_CHANNEL_ID
-  ) {
+  const workerUrl = (
+    process.env.WORKER_API_URL ||
+    'https://pulse-town-api.lengkixitipiso.workers.dev'
+  ).replace(/\/$/, '');
+
+  const apiSecret = process.env.API_SECRET;
+
+  if (!apiSecret) {
+    console.error('Missing API_SECRET in Render');
+
     return res.status(503).json({
-      error: 'discord_bot_not_configured'
+      error: 'whitelist_service_not_configured'
     });
   }
 
-  const applicationId = crypto.randomUUID();
-
-  const safe = s =>
-    String(s)
-      .replace(/```/g, '`\u200b``')
-      .slice(0, 2000);
-
-  const embed = {
-    title: 'ใบสมัคร Whitelist ใหม่ — PULSE TOWN',
-    color: 0x7857ff,
-
-    fields: [
-      {
-        name: 'รหัสใบสมัคร',
-        value: applicationId
-      },
-      {
-        name: 'Discord ที่ยืนยันแล้ว',
-        value: `${safe(req.discordUser.username)} (${req.discordUser.id})`
-      },
-      {
-        name: 'ชื่อ Roblox',
-        value: safe(roblox.trim())
-      },
-      {
-        name: 'ชื่อ Discord ที่กรอก',
-        value: safe(discordName.trim())
-      },
-      {
-        name: 'อายุ',
-        value: String(n)
-      },
-      {
-        name: 'ประสบการณ์ Roleplay',
-        value: safe(experience.trim())
-      }
-    ],
-
-    footer: {
-      text: 'สถานะเริ่มต้น: รอตรวจสอบโดยเจ้าหน้าที่'
-    }
-  };
-
   try {
-    const channelRes = await discordApi(
-      `/channels/${process.env.DISCORD_APPLICATION_CHANNEL_ID}/messages`,
+    const workerRes = await fetch(
+      `${workerUrl}/applications`,
       {
         method: 'POST',
-
         headers: {
-          'Content-Type': 'application/json'
+          'Content-Type': 'application/json',
+          'X-API-Secret': apiSecret
         },
-
         body: JSON.stringify({
-          embeds: [embed]
+          discordId: req.discordUser.id,
+          discordUsername: req.discordUser.username,
+          roblox: roblox.trim(),
+          discordName: discordName.trim(),
+          age: n,
+          experience: experience.trim()
         })
       }
     );
 
-    if (!channelRes.ok) {
-      const err = await channelRes.text();
+    const responseText = await workerRes.text();
 
+    let result;
+
+    try {
+      result = JSON.parse(responseText);
+    } catch {
+      result = {};
+    }
+
+    if (!workerRes.ok) {
       console.error(
-        'Discord channel message failed:',
-        channelRes.status,
-        err.slice(0, 300)
+        'Whitelist Worker error:',
+        workerRes.status,
+        result.error || 'Unknown error'
       );
 
-      return res.status(502).json({
-        error: 'discord_notification_failed'
+      return res.status(workerRes.status).json({
+        error: result.error || 'whitelist_submit_failed'
       });
     }
 
-    const message = await channelRes.json();
-
-    res.status(201).json({
+    return res.status(201).json({
       ok: true,
-      applicationId,
-      messageId: message.id,
-      status: 'pending'
+      applicationId: result.applicationId,
+      status: result.status || 'pending'
     });
 
   } catch (e) {
     console.error('Whitelist submit error:', e.message);
 
-    res.status(502).json({
-      error: 'application_submit_failed'
+    return res.status(502).json({
+      error: 'whitelist_worker_unavailable'
     });
   }
 });
@@ -561,6 +520,15 @@ app.get('*', (req, res, next) => {
 
 // Start server
 app.listen(PORT, () => {
+  const missingEnv = missing();
+
+  if (missingEnv.length) {
+    console.warn(
+      'Missing environment variables:',
+      missingEnv.join(', ')
+    );
+  }
+
   console.log(
     `PULSE TOWN web service listening on ${PORT}`
   );
