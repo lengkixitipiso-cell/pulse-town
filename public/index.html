@@ -1,80 +1,179 @@
-<!doctype html>
-<html lang="th">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#07111f"><meta name="description" content="PULSE TOWN — Roblox Roleplay Community">
-<title>PULSE TOWN | Official City Portal</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&family=Oxanium:wght@500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-:root{--bg:#07111f;--panel:#0c1b2d;--panel2:#10243a;--line:#20364d;--text:#f2f7ff;--muted:#9eb0c5;--blue:#299cff;--cyan:#53d5ff;--max:1200px}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--text);font-family:Kanit,sans-serif}a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
-header{position:sticky;top:0;z-index:30;background:#07111feF;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff12}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:10px}.logo{width:104px;height:58px;display:flex;align-items:center;justify-content:flex-start;background:transparent;flex:none;overflow:visible}.logo img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 12px #168eea55)}.brand b{font:800 18px Oxanium;letter-spacing:1px}.brand small{display:block;font:500 9px Kanit;letter-spacing:2.5px;color:#9cb3ca;margin-top:-2px}nav{display:flex;gap:clamp(12px,1.8vw,23px);align-items:center;font-size:12px;color:#bdcadd}nav a:hover{color:var(--cyan)}.navright{display:flex;align-items:center;gap:9px}.status{font-size:10px;color:#a8bbce;border:1px solid var(--line);padding:8px 11px;border-radius:20px}.status i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#f5b84a;margin-right:6px}.btn{border:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 17px;border-radius:8px;background:linear-gradient(110deg,#0879dc,#25b9ed);color:white;font-weight:600;font-size:12px;cursor:pointer;box-shadow:0 8px 25px #0989df30}.btn.secondary{background:#ffffff0a;border:1px solid #ffffff20;box-shadow:none}.menu{display:none;background:#ffffff0b;color:white;border:1px solid var(--line);padding:8px 11px;border-radius:8px}
-.hero{min-height:610px;display:flex;align-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 78% 42%,#0879dc24 0%,transparent 35%),linear-gradient(135deg,#07111f 0%,#091a2d 54%,#06101d 100%)}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(#5ccaff08 1px,transparent 1px),linear-gradient(90deg,#5ccaff08 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(90deg,transparent,#000 70%);pointer-events:none}.hero:after{content:"";position:absolute;width:580px;height:580px;border:1px solid #3aaeff20;border-radius:50%;right:-120px;top:20px;box-shadow:0 0 0 55px #168ce908,0 0 0 110px #168ce906,0 0 90px #168ce914;pointer-events:none}.hero .wrap{position:relative;z-index:1;padding:90px 0}.eyebrow{font:700 11px Oxanium;letter-spacing:4px;color:var(--cyan)}h1{position:relative;font:800 clamp(66px,11vw,138px)/.82 Oxanium;letter-spacing:-5px;margin:30px 0 24px;text-transform:uppercase;filter:drop-shadow(0 12px 32px #168eea22)}h1:before{content:"PULSE TOWN";position:absolute;left:4px;top:5px;color:#168eea22;z-index:-1;filter:blur(10px)}h1 span{display:block;margin-top:12px;color:transparent;background:linear-gradient(100deg,#eafaff 0%,#70dfff 36%,#258aff 78%,#9beaff 100%);background-clip:text;-webkit-background-clip:text;letter-spacing:2px}.hero-mark{display:inline-flex;align-items:center;gap:12px;border-top:1px solid #56caff55;border-bottom:1px solid #56caff30;padding:9px 0;margin-top:4px;color:#82c9eb;font:600 10px Oxanium;letter-spacing:4px}.hero-mark:before{content:"";width:28px;height:2px;background:linear-gradient(90deg,#58dcff,#287dff);box-shadow:0 0 12px #299cff}.lead{max-width:520px;color:#c0cede;font-weight:300;line-height:1.9;font-size:15px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:27px}.hero-stats{display:flex;gap:32px;margin-top:55px;border-top:1px solid #ffffff25;padding-top:18px;max-width:570px}.hero-stats strong{font:700 17px Oxanium;display:block}.hero-stats small{font-size:9px;letter-spacing:1.4px;color:#8ea5bc}
-section{padding:78px 0}.kicker{font:700 10px Oxanium;letter-spacing:3px;color:var(--cyan)}h2{font-size:clamp(30px,4vw,44px);margin:8px 0 12px}.muted{color:var(--muted);font-size:13px;line-height:1.9}.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.card{border:1px solid var(--line);background:linear-gradient(145deg,#10253a,#0a192a);border-radius:13px;padding:22px;transition:.22s}.card:hover{transform:translateY(-4px);border-color:#299cff88}.card .symbol{width:42px;height:42px;border-radius:12px;background:#168fe91c;border:1px solid #299cff55;display:grid;place-items:center;color:#69d7ff;font-size:20px}.card h3{font-size:17px;margin:15px 0 5px}.card p{font-size:11px;line-height:1.8;color:var(--muted);margin:0}
-.panel{border:1px solid var(--line);background:#0b1a2b;border-radius:14px;padding:22px}.guide-intro{max-width:850px;margin:0 auto 28px;text-align:center;padding:34px 28px;background:radial-gradient(ellipse at top,#1265a833,transparent 68%),#0b1a2b}.guide-intro h3{font:800 clamp(24px,4vw,38px) Oxanium;margin:8px 0;color:#eaf8ff}.guide-intro .tagline{font:700 11px Oxanium;letter-spacing:2px;color:#65d5ff}.guide-grid{display:grid;grid-template-columns:250px 1fr;gap:16px;align-items:start}.guide-index{position:sticky;top:96px}.guide-index a{display:block;padding:10px 12px;border-radius:8px;color:#b9cadd;font-size:12px}.guide-index a:hover{background:#168fe91c;color:#70d7ff}.guide-sections{display:grid;gap:12px}.guide-section{border:1px solid var(--line);background:linear-gradient(145deg,#10253a,#091827);border-radius:12px;padding:22px;scroll-margin-top:100px}.guide-section .num{font:700 10px Oxanium;letter-spacing:2px;color:#59d2ff}.guide-section h3{font-size:20px;margin:5px 0 10px}.guide-section h4{font-size:14px;color:#d9efff;margin:18px 0 6px}.guide-section p,.guide-section li{color:#aebfd1;font-size:12px;line-height:1.95}.guide-section ul{padding-left:20px}.step-card{padding:14px 16px;margin:10px 0;border:1px solid #27425b;border-radius:9px;background:#071523}.step-card b{color:#6ed9ff;font:700 11px Oxanium;letter-spacing:1px}.wl-gate{padding:22px;border:1px solid #28506c;background:linear-gradient(145deg,#102d45,#0a1b2b);border-radius:12px;margin-bottom:16px}.wl-gate h3{margin:8px 0}.wl-gate p{font-size:12px;color:#aebfd1;line-height:1.8}.wl-status{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border-radius:30px;background:#102c40;color:#80dfff;font-size:10px}.wl-status:before{content:"";width:7px;height:7px;border-radius:50%;background:#e6ad45}.wl-columns{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}.rule-layout{display:grid;grid-template-columns:260px 1fr;gap:16px}.rule-nav{position:sticky;top:96px;align-self:start;max-height:70vh;overflow:auto}.rule-nav button{width:100%;text-align:left;border:0;border-radius:7px;padding:10px;background:transparent;color:#b7c7d8;font-size:12px;cursor:pointer}.rule-nav button.active,.rule-nav button:hover{background:#168fe91c;color:#70d7ff}.rule-search{width:100%;padding:12px 14px;background:#071321;border:1px solid var(--line);border-radius:8px;color:white;margin-bottom:14px;outline:none}.rule-search:focus{border-color:#299cff}.rule-content h3{margin:0 0 13px;font-size:22px}.rule-content ol{padding-left:21px;color:#d6e1ee;line-height:2;font-size:13px}.rule-content li{padding-left:5px;margin-bottom:7px}.penalty{padding:12px 14px;background:#102a40;border-left:3px solid #36b7f2;border-radius:6px;color:#c5d9e9;font-size:12px;margin-top:16px}.empty{color:var(--muted);font-size:13px;padding:20px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:11px;color:#b9c9d9}.field input,.field textarea,.field select{background:#071321;border:1px solid var(--line);border-radius:8px;color:white;padding:11px 12px;outline:none;width:100%}.field textarea{min-height:90px;resize:vertical}.field input:focus,.field textarea:focus{border-color:#299cff}.note{font-size:11px;color:#8ea5bc;line-height:1.8}.feed{display:grid;gap:10px}.feed article{padding:14px;border:1px solid var(--line);border-radius:9px;background:#0a1929}.feed strong{font-size:13px}.feed small{display:block;color:#8fa7bd;margin-top:5px}.badge{display:inline-block;padding:3px 8px;border-radius:20px;background:#173650;color:#77d8ff;font-size:9px;margin-bottom:8px}
-footer{border-top:1px solid var(--line);padding:25px 0;color:#8197ad;font-size:10px}.foot{display:flex;justify-content:space-between;gap:15px;align-items:center}.foot b{font:800 16px Oxanium;color:white}
-.reveal{opacity:0;transform:translateY(20px);transition:opacity .65s ease,transform .65s ease}.reveal.visible{opacity:1;transform:none}
-@media(max-width:950px){nav{display:none;position:absolute;top:76px;left:0;right:0;padding:18px 22px;background:#09182a;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}nav.open{display:flex}.menu{display:block}.status{display:none}.cards{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:950px){.guide-grid,.wl-columns{grid-template-columns:1fr}.guide-index{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}.guide-index a{font-size:11px;padding:8px}}
-@media(max-width:650px){.wrap{width:calc(100% - 28px)}.nav{height:68px}.brand b{font-size:15px}.logo{width:78px;height:44px}.hero{min-height:620px}.hero .wrap{padding:80px 0}.lead{font-size:13px}.hero-stats{gap:17px}.hero-stats strong{font-size:13px}.hero-stats small{font-size:8px}.section-head{display:block}.section-head .muted{margin-top:8px}.cards,.grid2{grid-template-columns:1fr}.rule-layout{grid-template-columns:1fr}.rule-nav{position:static;max-height:none;display:grid;grid-template-columns:1fr 1fr;gap:3px}.rule-nav button{font-size:10px;padding:8px}.foot{align-items:flex-start;flex-direction:column}section{padding:60px 0}}
-</style></head>
-<body>
-<header><div class="wrap nav">
-<a class="brand" href="#home" aria-label="PULSE TOWN หน้าแรก"><span class="logo"><img src="pulse-town-logo.png" alt="PULSE TOWN logo"></span><span><b>PULSE TOWN</b><small>ROLEPLAY COMMUNITY</small></span></a>
-<nav id="nav"><a href="#home">หน้าแรก</a><a href="#whitelist">WHITELIST</a><a href="#rules">กฎเมือง</a><a href="#guide">คู่มือ</a><a href="#news">ข่าวสาร</a><a href="#shop">ร้านค้า</a></nav>
-<div class="navright"><span class="status" id="botStatus"><i></i> BOT: กำลังตรวจสอบ</span><a class="btn" href="https://discord.gg/X9ZuY4WwtQ" target="_blank" rel="noopener">DISCORD ↗</a><button class="menu" onclick="document.getElementById('nav').classList.toggle('open')">☰</button></div>
-</div></header>
-<main>
-<section class="hero" id="home"><div class="wrap"><div class="eyebrow">ROBLOX ROLEPLAY • THAILAND</div><h1>PULSE <span>TOWN</span></h1><div class="hero-mark">THE CITY IS YOURS · EST. 2026</div><p class="lead">เมืองแห่งเรื่องราวและโอกาส สร้างตัวตนของคุณ ใช้ชีวิตในแบบที่เลือก และเติบโตไปพร้อมชุมชน PULSE TOWN</p><div class="actions"><a class="btn" href="#whitelist">สมัครเข้าเมือง ↗</a><a class="btn secondary" href="#rules">อ่านกฎเมือง ↓</a></div><div class="hero-stats"><div><strong id="memberCount">—</strong><small>DISCORD MEMBERS</small></div><div><strong id="botState">CHECKING</strong><small>BOT STATUS</small></div><div><strong>ROLEPLAY</strong><small>YOUR STORY</small></div></div></div></section>
-<section><div class="wrap"><div class="section-head"><div><div class="kicker">WELCOME TO PULSE TOWN</div><h2>เมืองของเรา เรื่องราวของคุณ</h2></div><p class="muted">ศูนย์รวมข้อมูล กฎระเบียบ ข่าวสาร และบริการสำหรับผู้เล่น PULSE TOWN</p></div><div class="cards"><article class="card reveal"><div class="symbol">⌖</div><h3>โลก Roleplay</h3><p>สร้างตัวละครและร่วมเป็นส่วนหนึ่งของสังคมเมือง</p></article><article class="card reveal"><div class="symbol">⚖</div><h3>กฎที่ชัดเจน</h3><p>อ่านข้อบังคับและแนวทางการเล่นได้จากหน้าเดียว</p></article><article class="card reveal"><div class="symbol">✦</div><h3>ชุมชนเดียวกัน</h3><p>ติดตามข่าวสาร ติดต่อทีมงาน และสมัครเข้าเมือง</p></article></div></div></section>
-<section id="rules"><div class="wrap"><div class="section-head"><div><div class="kicker">CITY REGULATIONS / 01</div><h2>กฎระเบียบประจำเมือง</h2></div><p class="muted">เลือกหมวดกฎหรือค้นหาคำที่ต้องการ</p></div><div class="rule-layout"><aside class="panel rule-nav" id="ruleNav"></aside><div class="panel rule-content"><input class="rule-search" id="ruleSearch" placeholder="ค้นหากฎ เช่น Toxic, ชื่อ, อาชญากรรม..."><div id="ruleBody"></div></div></div></div></section>
-<section id="guide"><div class="wrap"><div class="kicker">PLAYER GUIDE / 02</div><h2>คู่มือผู้เล่นใหม่</h2>
-<div class="guide-intro panel"><div class="tagline">PULSE TOWN</div><h3>THE CITY HAS A STORY. YOU ARE PART OF IT.</h3><p class="muted">คู่มือการเข้าร่วมชุมชนเมือง PULSE TOWN</p><p class="muted">ทุกการเดินทางมีจุดเริ่มต้น และทุกตัวละครมีเรื่องราวเป็นของตัวเอง PULSE TOWN เปิดพื้นที่ให้ผู้เล่นได้สร้างประสบการณ์ สร้างความสัมพันธ์ ประกอบอาชีพ และดำเนินชีวิตผ่านโลก Roleplay ก่อนเริ่มต้นการเดินทาง กรุณาศึกษาข้อมูลและข้อกำหนดต่าง ๆ เพื่อให้การใช้ชีวิตภายในเมืองเป็นไปอย่างราบรื่น</p></div>
-<div class="guide-grid"><aside class="panel guide-index"><div class="kicker">CONTENTS / 08</div><a href="#guide-01">01 · ทำความรู้จักเมือง</a><a href="#guide-02">02 · สิ่งที่ควรเตรียม</a><a href="#guide-03">03 · ขั้นตอนลงทะเบียน</a><a href="#guide-04">04 · ข้อบังคับชุมชน</a><a href="#guide-05">05 · ระบบและกิจกรรม</a><a href="#guide-06">06 · ข้อมูลสมาชิก</a><a href="#guide-07">07 · ศูนย์ช่วยเหลือ</a><a href="#guide-08">08 · ข้อตกลงก่อนเข้าเมือง</a></aside>
-<div class="guide-sections">
-<article class="guide-section" id="guide-01"><div class="num">01 / CITY INTRODUCTION</div><h3>ทำความรู้จักกับ PULSE TOWN</h3><p>PULSE TOWN คือชุมชน Roleplay ที่ออกแบบมาเพื่อให้ผู้เล่นได้สัมผัสประสบการณ์การใช้ชีวิตในเมือง ผ่านระบบกิจกรรม อาชีพ การพบปะผู้คน และสถานการณ์ต่าง ๆ ที่เกิดขึ้นภายในเกม</p><h4>สิ่งที่ผู้เล่นจะได้พบภายในเมือง</h4><ul><li>LIFE SYSTEM — ระบบการใช้ชีวิตและกิจกรรมประจำวัน</li><li>CAREER SYSTEM — ระบบอาชีพและการประกอบกิจการ</li><li>COMMUNITY — สังคมและการสร้างความสัมพันธ์ระหว่างผู้เล่น</li><li>ECONOMY — ระบบเศรษฐกิจและการแลกเปลี่ยนภายในเมือง</li><li>CITY EVENT — กิจกรรมพิเศษและเหตุการณ์ประจำเมือง</li><li>ROLEPLAY EXPERIENCE — ประสบการณ์การสวมบทบาทที่ต่อเนื่อง</li></ul><p>เป้าหมายของเมืองคือการสร้างพื้นที่ที่ทุกคนสามารถมีส่วนร่วมและสร้างเรื่องราวของตัวเองได้</p></article>
-<article class="guide-section" id="guide-02"><div class="num">02 / BEFORE YOU ENTER</div><h3>สิ่งที่ควรเตรียมก่อนเข้าร่วม</h3><h4>บัญชี Roblox</h4><ul><li>มีบัญชี Roblox ที่สามารถเข้าใช้งานได้</li><li>ตรวจสอบชื่อ Username ให้ถูกต้อง</li><li>สามารถเข้าร่วมประสบการณ์ของเมืองได้</li></ul><h4>บัญชี Discord</h4><ul><li>มีบัญชี Discord สำหรับติดต่อกับชุมชน</li><li>สามารถเข้าร่วมเซิร์ฟเวอร์ทางการได้</li><li>เปิดรับข้อความประกาศและข้อมูลจากทีมงาน</li></ul><h4>ข้อมูลประจำตัว</h4><ul><li>ชื่อที่ใช้ในการสมัครและอายุผู้สมัคร</li><li>ชื่อบัญชี Roblox และชื่อบัญชี Discord</li><li>ชื่อตัวละครที่ต้องการใช้ภายในเมือง</li></ul><h4>อุปกรณ์และการเชื่อมต่อ</h4><ul><li>ตรวจสอบความพร้อมของอุปกรณ์และอินเทอร์เน็ต</li><li>ตรวจสอบการอัปเดต Roblox ให้เป็นเวอร์ชันปัจจุบัน</li></ul></article>
-<article class="guide-section" id="guide-03"><div class="num">03 / REGISTRATION PROCESS</div><h3>ขั้นตอนการลงทะเบียน</h3><p>การสมัครแบ่งออกเป็น 6 ขั้นตอน เพื่อให้สามารถตรวจสอบข้อมูลและจัดการสิทธิ์ของสมาชิกได้อย่างเป็นระบบ</p><div class="step-card"><b>STEP 01 — JOIN COMMUNITY</b><p>เข้าร่วม Discord ทางการของ PULSE TOWN เพื่อรับข้อมูล ข่าวสาร และช่องทางสำหรับผู้สมัครใหม่</p></div><div class="step-card"><b>STEP 02 — READ INFORMATION</b><p>ศึกษาคู่มือ กฎระเบียบ และข้อกำหนดของเมืองให้ครบถ้วนก่อนดำเนินการสมัคร</p></div><div class="step-card"><b>STEP 03 — SUBMIT APPLICATION</b><p>เข้าสู่ระบบยืนยัน Discord แล้วกรอกข้อมูลตามแบบฟอร์ม ตรวจสอบรายละเอียดให้ถูกต้องก่อนส่ง</p></div><div class="step-card"><b>STEP 04 — IDENTITY REVIEW</b><p>ทีมงานดำเนินการตรวจสอบข้อมูลเบื้องต้น เพื่อยืนยันว่าข้อมูลของผู้สมัครมีความครบถ้วนและตรงตามเงื่อนไข</p></div><div class="step-card"><b>STEP 05 — APPROVAL STATUS</b><p>ติดตามผลการสมัครผ่านช่องทางที่เมืองกำหนด หากข้อมูลไม่ครบถ้วนอาจมีการขอให้แก้ไขเพิ่มเติม</p></div><div class="step-card"><b>STEP 06 — CITY ACCESS</b><p>เมื่อผ่านการอนุมัติ จะได้รับสิทธิ์ตามสถานะสมาชิก พร้อมข้อมูลสำหรับเริ่มต้นการใช้ชีวิตภายในเมือง</p></div></article>
-<article class="guide-section" id="guide-04"><div class="num">04 / CITY REGULATIONS</div><h3>ข้อบังคับและมาตรฐานของชุมชน</h3><p>ข้อกำหนดเหล่านี้จัดทำขึ้นเพื่อรักษาความเป็นระเบียบและคุณภาพของสังคมภายในเมือง สมาชิกทุกคนต้องรับทราบและปฏิบัติตาม</p><h4>01 — COMMUNITY CONDUCT · ข้อปฏิบัติในการอยู่ร่วมกัน</h4><ul><li>เคารพสิทธิและความคิดเห็นของสมาชิกคนอื่น</li><li>ห้ามคุกคาม ดูหมิ่น หรือกลั่นแกล้งผู้เล่น</li><li>ห้ามสร้างความขัดแย้งโดยเจตนา</li><li>ห้ามแอบอ้างตัวตนหรือสถานะของบุคคลอื่น</li><li>ปฏิบัติตามคำแนะนำของทีมงานอย่างเหมาะสม</li></ul><h4>02 — ROLEPLAY STANDARD · มาตรฐานการสวมบทบาท</h4><ul><li>IC คือข้อมูลและเหตุการณ์ที่เกิดขึ้นภายในบทบาทตัวละคร ส่วน OOC คือการสื่อสารนอกบทบาท</li><li>ห้าม Metagaming นำข้อมูล OOC มาใช้ใน IC</li><li>ห้าม Powergaming บังคับการกระทำหรือผลลัพธ์ของผู้เล่นอื่น</li><li>ห้าม Fail RP กระทำการที่ขัดต่อความสมเหตุสมผลของสถานการณ์</li><li>ห้ามใช้ช่องทาง OOC เพื่อแทรกแซงสถานการณ์ RP</li></ul><h4>03 — FAIR PLAY · ความยุติธรรมในการเล่น</h4><ul><li>ห้ามใช้โปรแกรมหรือเครื่องมือช่วยเล่นที่ไม่ได้รับอนุญาต</li><li>ห้ามใช้ช่องโหว่ของระบบเพื่อสร้างผลประโยชน์</li><li>ห้ามหลีกเลี่ยงข้อจำกัดของเกมโดยไม่เหมาะสม</li><li>ห้ามรบกวนกิจกรรมของผู้เล่นอื่นโดยไม่มีเหตุผล</li><li>ให้ความร่วมมือในการตรวจสอบเมื่อเกิดปัญหา</li></ul><h4>04 — CRIME & LAW · ข้อกำหนดด้านกฎหมายภายในเมือง</h4><ul><li>การกระทำผิดกฎหมายต้องเป็นไปตามระบบและข้อกำหนดของเมือง</li><li>ห้ามใช้กิจกรรมอาชญากรรมเพื่อกลั่นแกล้งสมาชิก</li><li>ห้ามสร้างสถานการณ์ที่ไม่มีเหตุผลรองรับ</li><li>เคารพกระบวนการของหน่วยงานที่เกี่ยวข้อง</li><li>ปฏิบัติตามเงื่อนไขของกิจกรรมแต่ละประเภท</li></ul><h4>05 — SAFE AREA · พื้นที่ที่ต้องได้รับการคุ้มครอง</h4><ul><li>เคารพข้อกำหนดของพื้นที่ปลอดภัย</li><li>ห้ามสร้างสถานการณ์อันตรายในพื้นที่ที่กำหนด</li><li>ห้ามใช้พื้นที่ดังกล่าวเพื่อหลีกเลี่ยงผลลัพธ์ของสถานการณ์</li><li>ปฏิบัติตามป้ายประกาศและคำแนะนำภายในพื้นที่</li></ul></article>
-<article class="guide-section" id="guide-05"><div class="num">05 / LIFE IN THE CITY</div><h3>ระบบและกิจกรรมภายในเมือง</h3><p>เมืองไม่ได้มีเพียงการเดินทางหรือการพบปะผู้คน แต่ยังมีระบบต่าง ๆ ที่ช่วยให้ตัวละครสามารถดำเนินชีวิตได้อย่างต่อเนื่อง</p><h4>CAREER — ระบบอาชีพ</h4><p>การเลือกเส้นทางอาชีพและการทำงานภายในเมือง ผู้เล่นสามารถศึกษารายละเอียดของแต่ละอาชีพและเงื่อนไขการสมัครได้จากประกาศทางการ</p><h4>BUSINESS — ธุรกิจและกิจการ</h4><p>พื้นที่สำหรับการดำเนินธุรกิจ การให้บริการ และการสร้างกิจกรรมทางเศรษฐกิจภายในเมืองตามระบบที่กำหนด</p><h4>SOCIAL — สังคมและความสัมพันธ์</h4><p>การพบปะผู้คน สร้างกลุ่มเพื่อน เข้าร่วมกิจกรรม และพัฒนาความสัมพันธ์ระหว่างตัวละคร</p><h4>SPECIAL EVENTS — กิจกรรมพิเศษ</h4><p>ติดตามกิจกรรมประจำเมือง การแข่งขัน และกิจกรรมตามช่วงเวลาที่ทีมงานจัดขึ้น</p></article>
-<article class="guide-section" id="guide-06"><div class="num">06 / MEMBER IDENTITY</div><h3>ข้อมูลประจำตัวสมาชิก</h3><p>หลังจากผ่านกระบวนการตรวจสอบ สมาชิกจะได้รับสถานะประจำตัวตามระบบของเมือง</p><ul><li>Resident ID — รหัสประจำตัวสมาชิก</li><li>Roblox Account — บัญชีที่ใช้เข้าร่วมเมือง</li><li>Discord Profile — บัญชีสำหรับติดต่อชุมชน</li><li>Membership Status — สถานะการเป็นสมาชิก</li><li>Verification Status — ผลการตรวจสอบข้อมูล</li></ul><p>สมาชิกควรรักษาข้อมูลบัญชีให้ถูกต้อง และไม่เปิดเผยข้อมูลส่วนตัวหรือข้อมูลยืนยันตัวตนแก่บุคคลที่ไม่น่าเชื่อถือ</p></article>
-<article class="guide-section" id="guide-07"><div class="num">07 / SUPPORT & REPORT CENTER</div><h3>ศูนย์ช่วยเหลือและรับเรื่องร้องเรียน</h3><p>หากพบปัญหาหรือเหตุการณ์ที่ต้องการความช่วยเหลือ สามารถติดต่อทีมงานผ่านช่องทางทางการของเมือง</p><ul><li>TECHNICAL ISSUE — แจ้งปัญหาทางเทคนิค</li><li>PLAYER REPORT — รายงานพฤติกรรมผู้เล่น</li><li>ACCOUNT SUPPORT — ปัญหาเกี่ยวกับบัญชี</li><li>APPLICATION SUPPORT — สอบถามสถานะการสมัคร</li><li>GENERAL INQUIRY — สอบถามข้อมูลทั่วไป</li></ul><p>การแจ้งเรื่องควรระบุรายละเอียดของเหตุการณ์ให้ชัดเจน พร้อมหลักฐานที่เกี่ยวข้องเมื่อมี เพื่อช่วยให้ทีมงานตรวจสอบได้อย่างเหมาะสม</p><a class="btn secondary" href="https://discord.gg/X9ZuY4WwtQ" target="_blank" rel="noopener">ติดต่อทีมงานผ่าน Discord ↗</a></article>
-<article class="guide-section" id="guide-08"><div class="num">08 / FINAL AGREEMENT</div><h3>ข้อตกลงก่อนเข้าร่วมเมือง</h3><p>การสมัครและเข้าร่วม PULSE TOWN ถือว่าผู้สมัครรับทราบข้อกำหนดและยอมรับแนวทางการใช้งานของชุมชน</p><p>สมาชิกทุกคนมีหน้าที่รักษาบรรยากาศที่ดี เคารพผู้เล่นอื่น และปฏิบัติตามกฎที่ประกาศใช้อย่างต่อเนื่อง</p><p>หากพบการฝ่าฝืน ทีมงานสามารถดำเนินการตรวจสอบและพิจารณามาตรการตามความเหมาะสมของเหตุการณ์</p><h4>PULSE TOWN</h4><p><b>CREATE YOUR CHARACTER. BUILD YOUR STORY. LIVE YOUR CITY.</b><br>ยินดีต้อนรับสู่เมืองของเรา</p></article>
-</div></div></div></section>
-<section id="whitelist"><div class="wrap"><div class="kicker">APPLICATION / 03</div><h2>สมัครเข้าเมือง</h2><div class="wl-columns"><div class="panel"><div class="wl-gate"><span class="wl-status" id="discordVerifyStatus">ยังไม่ได้เชื่อมต่อ Discord</span><h3>เข้าสู่ระบบเพื่อยืนยันกับบอททาง Discord</h3><p>เชื่อมบัญชี Discord ทางการก่อนกรอกใบสมัคร เพื่อยืนยันตัวตนและผูกข้อมูลผู้สมัครกับบัญชีของคุณ</p><button class="btn" id="discordVerifyBtn" type="button">เข้าสู่ระบบด้วย Discord ↗</button><p class="note" id="verifyNote">ระบบยืนยัน OAuth ต้องตั้งค่า Discord Application และ Callback ใน Worker ก่อนเปิดใช้งานจริง</p></div><form id="wlForm"><div class="field"><label>ชื่อ Roblox / Username (@)</label><input name="roblox" required placeholder="@RobloxUsername" autocomplete="off"></div><div class="field"><label>ชื่อ Discord</label><input name="discord" required placeholder="ชื่อผู้ใช้ Discord" autocomplete="off"></div><div class="field"><label>อายุ</label><input name="age" type="number" min="13" max="99" required placeholder="อายุ"></div><div class="field"><label>ประสบการณ์ Roleplay</label><textarea name="experience" required placeholder="เล่าประสบการณ์ Roleplay ของคุณ"></textarea></div><button class="btn" type="submit">ส่งใบสมัครเข้าเมือง ↗</button><p class="note" id="wlResult">กรุณายืนยัน Discord ก่อนส่งใบสมัคร ขณะนี้ยังต้องตั้งค่า OAuth และระบบจัดเก็บใบสมัครใน Backend</p></form></div><aside class="panel"><span class="badge">SUPPORT CENTER</span><h3>ติดต่อทีมงาน</h3><p class="muted">หากพบปัญหาเกี่ยวกับการสมัคร สามารถเปิด Ticket ผ่าน Discord ได้</p><a class="btn secondary" href="https://discord.gg/X9ZuY4WwtQ" target="_blank" rel="noopener">ไปยัง Discord ↗</a></aside></div></div></section>
-<section id="news"><div class="wrap"><div class="kicker">CITY BULLETIN / 04</div><h2>ข่าวสารและประกาศ</h2><div class="feed" id="newsFeed"><article><span class="badge">ประกาศ</span><strong>ยินดีต้อนรับสู่เว็บไซต์ PULSE TOWN</strong><small>ข่าวสารจากทีมงานจะปรากฏในส่วนนี้เมื่อเชื่อม Discord Bot และระบบหลังบ้าน</small></article></div></div></section>
-<section id="shop"><div class="wrap"><div class="kicker">CITY MARKET / 05</div><h2>ร้านค้าเมือง</h2><div class="cards"><article class="card"><div class="symbol">◇</div><h3>สินค้าเมือง</h3><p>พื้นที่แสดงสินค้าและบริการของชุมชน — รอประกาศรายการสินค้า</p></article><article class="card"><div class="symbol">▣</div><h3>คำสั่งซื้อ</h3><p>ระบบคำสั่งซื้อจะเปิดให้ใช้งานเมื่อทีมงานตั้งค่าร้านค้า</p></article><article class="card"><div class="symbol">♧</div><h3>ช่วยเหลือ</h3><p>ติดต่อทีมงานผ่าน Discord Ticket หากต้องการสอบถาม</p></article></div></div></section>
-<section id="discord"><div class="wrap"><div class="panel" style="text-align:center;padding:38px 22px;background:radial-gradient(ellipse at top,#0d579044,transparent 65%),#0b1a2b"><div class="kicker">OFFICIAL COMMUNITY</div><h2>เข้าร่วม PULSE TOWN</h2><p class="muted">ติดตามประกาศ สมัครเข้าเมือง และติดต่อทีมงานผ่าน Discord</p><a class="btn" id="discordLink" href="https://discord.gg/X9ZuY4WwtQ" target="_blank" rel="noopener">เปิด Discord ↗</a><p class="note">เปลี่ยนลิงก์ Discord ในไฟล์ตั้งค่าก่อนเผยแพร่</p></div></div></section>
-</main><footer><div class="wrap foot"><b>PULSE TOWN</b><span>© 2026 PULSE TOWN ROLEPLAY COMMUNITY</span><span>เว็บไซต์ทางการของชุมชน</span></div></footer>
-<script>
-const CONFIG={API_BASE:"",DISCORD_INVITE:"https://discord.gg/X9ZuY4WwtQ"};
-const rules=[["กฎทั่วไปและข้อตกลงของเมือง", ["ผู้เล่นทุกคนต้องอ่านและปฏิบัติตามกฎฉบับปัจจุบันก่อนเข้าเล่น การได้รับสิทธิ์เข้าเมืองถือว่ายอมรับข้อตกลงของชุมชน", "ห้ามแอบอ้างเป็นผู้ดูแล ผู้พัฒนา หรือเจ้าหน้าที่ของเมืองเพื่อขอข้อมูลหรือผลประโยชน์", "ห้ามใช้ช่องโหว่ของกฎหรือระบบเพื่อเอาเปรียบผู้อื่น แม้การกระทำนั้นจะยังไม่มีตัวอย่างระบุไว้โดยตรง", "ห้ามก่อกวนการเล่นของผู้อื่นโดยไม่มีเหตุผลในบทบาทสมมติ (RP)", "ห้ามเผยแพร่ข้อมูลส่วนตัวของสมาชิก เช่น ที่อยู่ เบอร์โทร หรือข้อมูลบัญชี โดยไม่ได้รับอนุญาต", "ห้ามใช้โปรแกรมหรือวิธีการที่ทำให้ได้เปรียบอย่างไม่เป็นธรรม หรือรบกวนการทำงานของเกม", "ผู้เล่นต้องให้ความร่วมมือกับทีมงานเมื่อตรวจสอบเหตุการณ์ โดยให้ข้อมูลตามจริงและไม่ทำลายหลักฐาน", "หากไม่เห็นด้วยกับคำตัดสิน สามารถยื่นอุทธรณ์ผ่านช่องทางที่เมืองกำหนด ห้ามใช้การคุกคามหรือการประจานแทนการอุทธรณ์"], "ตักเตือน → ใบเหลือง → ใบส้ม หรือระงับสิทธิ์เข้าเมืองตามเจตนาและผลกระทบ"], ["กฎคำพูด Toxic และการทะเลาะวิวาท", ["ห้ามด่าทอโดยมุ่งโจมตีตัวบุคคลอย่างต่อเนื่อง รวมถึงการใช้คำเลี่ยงคำ สลับพยางค์ ภาษาลับ หรือสัญลักษณ์เพื่อหลบเลี่ยงกฎ", "ห้ามด่าบุพการี ครอบครัว หรือบุคคลใกล้ชิดของผู้เล่น ไม่ว่าจะกล่าวตรง ๆ หรือใช้คำเปรียบเทียบเพื่อให้เข้าใจได้ในความหมายเดียวกัน", "ห้ามใช้ถ้อยคำข่มขู่ คุกคาม หรือไล่ให้ผู้อื่นได้รับอันตราย", "ห้ามใช้ Emote เสียง หรือข้อความเพื่อเยาะเย้ยผู้เล่นที่หมดสภาพหรือไม่สามารถตอบโต้ได้", "คำพูดหยอกล้อใน Story ต้องไม่พาดพิงครอบครัว ข้อมูลส่วนตัว หรือประเด็นอ่อนไหวของอีกฝ่าย", "เมื่อคู่กรณีแจ้งให้หยุด หรือทีมงานสั่งยุติการโต้เถียง ต้องหยุดทันที", "ห้ามตามไปก่อกวนใน Discord หรือช่องทางอื่นต่อจากเหตุการณ์ในเกม", "การอ้างว่าเป็นเพียงมุกตลกไม่ทำให้พ้นผิด หากผู้รับได้รับผลกระทบและพฤติกรรมเข้าข่ายละเมิดกฎ"], "ใบเหลือง / ใบส้ม / พักการใช้งานแชตหรือเสียง ตามความรุนแรงและการกระทำซ้ำ"], ["กฎการเหยียด บูลลี่ และคุกคาม", ["ห้ามเหยียดหรือดูหมิ่นเชื้อชาติ สัญชาติ ศาสนา เพศ อัตลักษณ์ สีผิว หรือความแตกต่างส่วนบุคคล", "ห้ามบูลลี่รูปร่าง หน้าตา อายุ สำเนียง น้ำเสียง หรือความสามารถของผู้เล่นนอกเกม", "ห้ามล้อเลียนผู้เล่นด้วยคำเรียกที่ตั้งใจลดทอนคุณค่าหรือทำให้อับอาย", "ห้ามคุกคามทางเพศทั้งทางข้อความ เสียง ภาพ ท่าทาง หรือ Emote", "ห้ามส่งหรือเผยแพร่เนื้อหาทางเพศที่ไม่เหมาะสมในเกม เว็บไซต์ หรือ Discord ของเมือง", "ห้ามติดตาม ทักซ้ำ หรือสร้างบัญชี/ช่องทางใหม่เพื่อรบกวนผู้เล่นที่ปฏิเสธการติดต่อ", "ห้ามข่มขู่ เปิดเผยข้อมูลส่วนตัว หรือชักชวนผู้อื่นไปรุมโจมตีสมาชิก", "ผู้พบเห็นเหตุการณ์สามารถแจ้งทีมงานพร้อมหลักฐาน โดยไม่ควรตอบโต้หรือเผยแพร่ข้อมูลของคู่กรณี"], "ใบส้ม / ระงับการใช้งานช่องทาง / แบนชั่วคราวหรือถาวรตามความร้ายแรง"], ["กฎชื่อผู้เล่นและตัวละคร", ["ชื่อตัวละครต้องอ่านได้และเหมาะสมกับบรรยากาศของเมือง", "ห้ามใช้ชื่อเลียนแบบทีมงาน เจ้าหน้าที่ หรือผู้เล่นอื่นเพื่อทำให้เกิดความเข้าใจผิด", "ห้ามใช้ชื่อที่มีคำหยาบ เหยียด คุกคาม หรือสื่อความหมายไม่เหมาะสม", "ห้ามใช้ชื่อที่มีเจตนาโฆษณา สแปม หรือชักชวนออกไปยังบริการที่ไม่เกี่ยวข้อง", "ห้ามเปลี่ยนชื่อเพื่อหลบประวัติการลงโทษหรือทำให้ทีมงานตรวจสอบยากขึ้น", "หากทีมงานแจ้งให้แก้ไขชื่อ ผู้เล่นต้องดำเนินการภายในเวลาที่กำหนด", "ข้อมูลตัวละครควรสอดคล้องกับบทบาทและประวัติที่ผู้เล่นเลือกนำเสนอ"], "แจ้งให้แก้ไขชื่อ / ระงับการเข้าเมืองชั่วคราวจนกว่าจะแก้ไข"], ["กฎ Roleplay และการสวมบทบาท", ["ผู้เล่นต้องแยกข้อมูลในเกม (IC) ออกจากข้อมูลนอกเกม (OOC) อย่างชัดเจน", "ห้ามนำข้อมูลจากการดูสตรีม แชตส่วนตัว หรือช่องทางนอกเกมมาใช้สร้างความได้เปรียบใน RP", "ห้ามบังคับผลลัพธ์หรือการกระทำของตัวละครผู้อื่น โดยไม่เปิดโอกาสให้อีกฝ่ายมีส่วนร่วม", "ห้ามออกจากเกมหรือจงใจทำให้ตัวละครหลุดจากสถานการณ์เพื่อหลีกเลี่ยงผลของ RP", "ห้ามใช้บั๊กหรือข้อผิดพลาดของเกมเพื่อยกเลิกผล RP หรือเอาเปรียบคู่กรณี", "การกระทำของตัวละครควรมีเหตุผลและสอดคล้องกับสถานการณ์ ไม่สร้างเหตุการณ์รบกวนผู้อื่นโดยไร้ที่มา", "เมื่อเกิดปัญหาทางเทคนิคที่ควบคุมไม่ได้ ให้บันทึกหลักฐานและแจ้งทีมงานเพื่อพิจารณาการดำเนินเรื่องต่อ", "ห้ามใช้บัญชีอื่นหรือให้ผู้อื่นเล่นแทนเพื่อหลีกเลี่ยงผลของสถานการณ์หรือบทลงโทษ", "ผู้เล่นควรเคารพขอบเขตที่อีกฝ่ายแจ้งไว้ และหยุดเนื้อหาที่ทำให้ไม่ปลอดภัยหรือไม่สบายใจ", "หากมีข้อพิพาทระหว่าง RP ให้ยุติการโต้เถียง OOC และส่งเรื่องให้ทีมงานตรวจสอบ"], "ใบเหลือง / ใบส้ม / ยุติสถานการณ์ RP หรือพักสิทธิ์ตามผลกระทบ"], ["กฎพื้นที่และกิจกรรมของเมือง", ["แต่ละพื้นที่อาจมีข้อกำหนดเฉพาะ เช่น พื้นที่ปลอดภัย พื้นที่กิจกรรม หรือพื้นที่หน่วยงาน ให้ปฏิบัติตามป้ายและประกาศ", "ห้ามจงใจนำความขัดแย้งเข้าไปก่อกวนในพื้นที่ที่ประกาศเป็นเขตปลอดภัย", "ห้ามขัดขวางกิจกรรมของเมืองด้วยการสแปม ก่อกวน หรือใช้ช่องโหว่ของระบบ", "ผู้เข้าร่วมกิจกรรมต้องปฏิบัติตามเงื่อนไข จำนวนผู้เข้าร่วม และเวลาที่ประกาศไว้", "ห้ามแอบอ้างสิทธิ์เข้าพื้นที่หรือกิจกรรมที่จำกัดเฉพาะผู้ได้รับอนุญาต", "หากกิจกรรมถูกยกเลิกหรือทีมงานประกาศหยุด ผู้เล่นต้องยุติการเข้าร่วม", "ห้ามใช้พื้นที่สาธารณะเพื่อโฆษณาหรือรบกวนผู้เล่นโดยไม่ได้รับอนุญาต"], "ตักเตือน / ยุติกิจกรรม / ระงับสิทธิ์เข้าร่วมกิจกรรม"], ["กฎอาชญากรรมในบทบาทสมมติ", ["กิจกรรมอาชญากรรมในเกมต้องดำเนินไปตามระบบและเงื่อนไขที่เมืองประกาศเท่านั้น", "ห้ามเริ่มหรือยกระดับเหตุการณ์เพื่อกลั่นแกล้งผู้เล่นที่ไม่ได้มีส่วนร่วมกับเรื่องราว", "ห้ามใช้เหตุการณ์อาชญากรรมเป็นข้ออ้างในการก่อกวนผู้เล่นซ้ำ ๆ โดยไม่มีบริบท RP", "ห้ามใช้บั๊กหรือช่องโหว่เพื่อหลีกเลี่ยงผลของกิจกรรมหรือสร้างความได้เปรียบ", "ผู้เข้าร่วมต้องเคารพขอบเขตของกิจกรรมและคำสั่งยุติเหตุการณ์จากทีมงาน", "ห้ามนำข้อมูล OOC มาใช้ระบุตัวละครหรือแทรกแซงเหตุการณ์ในเกม", "ข้อกำหนดเฉพาะของกิจกรรมแต่ละประเภทให้ยึดประกาศล่าสุดของเมืองเป็นหลัก"], "ยุติเหตุการณ์ / ใบเหลือง / ใบส้ม / พักสิทธิ์เข้าร่วมกิจกรรม"], ["กฎหน่วยงานและเจ้าหน้าที่", ["เจ้าหน้าที่ต้องปฏิบัติหน้าที่ตามขอบเขตตำแหน่งและระเบียบของหน่วยงาน", "ห้ามใช้อำนาจ ตำแหน่ง หรือข้อมูลภายในเพื่อกลั่นแกล้งหรือแสวงหาผลประโยชน์ส่วนตัว", "ห้ามแอบอ้างเป็นเจ้าหน้าที่หรือใช้เครื่องหมายหน่วยงานโดยไม่ได้รับสิทธิ์", "ห้ามเปิดเผยข้อมูลภายในหรือข้อมูลของผู้เล่นที่ได้รับจากการปฏิบัติหน้าที่โดยไม่ได้รับอนุญาต", "ห้ามนำทรัพย์สินหรือสิทธิ์ของหน่วยงานไปใช้ผิดวัตถุประสงค์", "เจ้าหน้าที่ต้องให้เกียรติประชาชนและผู้เล่นทุกคนโดยไม่เลือกปฏิบัติ", "เมื่อพ้นหน้าที่หรือถูกพักงาน ต้องหยุดใช้สิทธิ์ที่เกี่ยวข้องกับตำแหน่งทันที", "การร้องเรียนเจ้าหน้าที่ต้องผ่านช่องทางที่กำหนดและมีข้อมูลประกอบเท่าที่ทำได้"], "ตักเตือน / พักหน้าที่ / ปลดจากตำแหน่ง / ระงับสิทธิ์เข้าเมือง"], ["กฎ Discord เว็บไซต์ และการซื้อขาย", ["สมาชิกต้องปฏิบัติตามกฎ Discord และข้อกำหนดของแพลตฟอร์มควบคู่กับกฎเมือง", "ห้ามสแปมข้อความ แท็กสมาชิกจำนวนมาก หรือส่งเนื้อหาซ้ำเพื่อรบกวนชุมชน", "ห้ามส่งลิงก์หลอกลวง ไฟล์อันตราย หรือแอบอ้างเป็นเว็บไซต์ทางการ", "ห้ามซื้อขายบัญชี สิทธิ์ หรือทรัพย์สินโดยแอบอ้างว่าเป็นบริการที่เมืองรับรอง", "การซื้อขายที่เมืองอนุญาตต้องตรวจสอบรายละเอียด ราคา และเงื่อนไขก่อนตกลง", "ห้ามหลอกให้โอนเงินหรือส่งข้อมูลบัญชีผ่านข้อความส่วนตัว", "การเปิด Ticket ต้องเลือกหมวดให้ถูกต้องและให้ข้อมูลตามจริง ห้ามเปิด Ticket ซ้ำเพื่อเร่งคิว", "ห้ามนำบทสนทนา Ticket หรือข้อมูลส่วนตัวของผู้ร้องเรียนไปเผยแพร่โดยไม่ได้รับอนุญาต"], "ลบข้อความ / จำกัดสิทธิ์ / พักการใช้งาน Discord / แบนจากชุมชนตามกรณี"], ["กฎการร้องเรียน หลักฐาน และบทลงโทษ", ["การร้องเรียนควรระบุวันเวลา ผู้เกี่ยวข้อง สถานที่หรือช่องทาง และลำดับเหตุการณ์ให้ชัดเจน", "หลักฐานควรเป็นข้อมูลต้นฉบับที่ตรวจสอบได้ ห้ามตัดต่อเพื่อบิดเบือนข้อเท็จจริง", "ห้ามสร้างเรื่องหรือแจ้งความเท็จเพื่อกลั่นแกล้งสมาชิกหรือทีมงาน", "ห้ามข่มขู่คู่กรณีหรือพยานเพื่อให้ถอนคำร้องหรือเปลี่ยนคำให้การ", "ทีมงานจะพิจารณาจากหลักฐาน บริบท เจตนา ผลกระทบ และประวัติการกระทำ ไม่ตัดสินจากคำกล่าวหาเพียงฝ่ายเดียว", "ผู้ถูกกล่าวหามีสิทธิ์ชี้แจงและส่งหลักฐานเพิ่มเติมภายในเวลาที่กำหนด", "ผู้เล่นสามารถยื่นอุทธรณ์ผ่านช่องทางทางการ โดยระบุเหตุผลและข้อมูลของคำตัดสินเดิม", "ทีมงานอาจใช้มาตรการชั่วคราวเพื่อป้องกันความเสียหายระหว่างตรวจสอบ และจะแจ้งเหตุผลเท่าที่เปิดเผยได้"], "ตักเตือน / ใบเหลือง / ใบส้ม / พักสิทธิ์ / แบนชั่วคราวหรือถาวรตามผลการตรวจสอบ"]];
-const nav=document.getElementById('ruleNav'),body=document.getElementById('ruleBody'),search=document.getElementById('ruleSearch');let active=0;
-function renderNav(){nav.innerHTML=rules.map((r,i)=>`<button class="${i===active?'active':''}" data-i="${i}">${String(i+1).padStart(2,'0')} · ${r[0]}</button>`).join('');nav.querySelectorAll('button').forEach(b=>b.onclick=()=>{active=+b.dataset.i;search.value='';renderNav();renderRule()})}
-function renderRule(){const q=search.value.trim().toLowerCase();if(q){let found=[];rules.forEach((r,i)=>r[1].forEach((v,j)=>{if((v+' '+r[0]).toLowerCase().includes(q))found.push({i,j,r,v})}));body.innerHTML=found.length?`<h3>ผลการค้นหา "${q}"</h3><ol>${found.map(x=>`<li><b>${x.r[0]}</b> — ${x.v}</li>`).join('')}</ol>`:'<div class="empty">ไม่พบกฎที่ตรงกับคำค้นหา</div>';return}const r=rules[active];body.innerHTML=`<span class="badge">หมวด ${String(active+1).padStart(2,'0')}</span><h3>${r[0]}</h3><ol>${r[1].map(x=>`<li>${x}</li>`).join('')}</ol><div class="penalty"><b>แนวทางบทลงโทษ:</b> ${r[2]}<br><small>ทีมงานพิจารณาจากหลักฐาน เจตนา ความเสียหาย และประวัติการกระทำ</small></div>`}
-renderNav();renderRule();search.addEventListener('input',renderRule);
-document.getElementById('discordLink').href=CONFIG.DISCORD_INVITE;
-document.querySelectorAll('a[href="#discord"]').forEach(a=>a.href=CONFIG.DISCORD_INVITE);
-document.getElementById('discordVerifyBtn').addEventListener('click',()=>{location.href='/auth/discord'});
-async function api(path,options={}){const res=await fetch(path,{credentials:'same-origin',headers:{'Content-Type':'application/json',...(options.headers||{})},...options});const data=await res.json().catch(()=>({}));if(!res.ok)throw new Error(data.error||('API error '+res.status));return data}
-async function loadPublic(){if(!CONFIG.API_BASE)return;try{const d=await api('/api/public');document.getElementById('memberCount').textContent=d.memberCount??'—';const online=!!d.botOnline;document.getElementById('botState').textContent=online?'ONLINE':'OFFLINE';document.getElementById('botStatus').innerHTML=`<i style="background:${online?'#39d98a':'#f5b84a'}"></i> BOT: ${online?'ONLINE':'OFFLINE'}`;if(d.news?.length)document.getElementById('newsFeed').innerHTML=d.news.map(n=>`<article><span class="badge">${safe(n.tag||'ข่าวสาร')}</span><strong>${safe(n.title)}</strong><small>${safe(n.body||'')}</small></article>`).join('')}catch(e){}}
-function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-let currentDiscordUser=null;
-async function refreshDiscordLogin(){
- const status=document.getElementById('discordVerifyStatus');
- const note=document.getElementById('verifyNote');
- try{const d=await api('/api/me');currentDiscordUser=d.user;status.textContent='เชื่อมต่อแล้ว: '+(d.user.global_name||d.user.username);note.textContent='ยืนยันบัญชี Discord สำเร็จ สามารถส่งใบสมัครได้';document.getElementById('discordVerifyBtn').textContent='เชื่อมต่อ Discord แล้ว';}
- catch{currentDiscordUser=null;status.textContent='ยังไม่ได้เชื่อมต่อ Discord';note.textContent='กรุณาเข้าสู่ระบบ Discord ก่อนส่งใบสมัคร';}
+/* PULSE TOWN update */
+.status.connected {
+  background: #103b2b;
+  border: 1px solid #27c879;
+  color: #65efa7;
+  border-radius: 20px;
+  padding: 9px 14px;
 }
-document.getElementById('wlForm').addEventListener('submit',async e=>{
- e.preventDefault();const out=document.getElementById('wlResult');
- if(!currentDiscordUser){out.textContent='กรุณาเข้าสู่ระบบ Discord ก่อนส่งใบสมัคร';return;}
- out.textContent='กำลังส่งใบสมัคร...';
- try{const data=Object.fromEntries(new FormData(e.target));const r=await api('/api/whitelist',{method:'POST',body:JSON.stringify(data)});out.textContent='ส่งใบสมัครเรียบร้อยแล้ว รหัส: '+r.applicationId+' (สถานะ: รอตรวจสอบ)';e.target.reset();}
- catch(err){out.textContent='ส่งใบสมัครไม่สำเร็จ: '+err.message;}
-});
-refreshDiscordLogin();
-const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(x=>io.observe(x));loadPublic();setInterval(loadPublic,60000);
-</script></body></html>
+.status.connected i { background: #39df8b !important; }
+
+.city-market-box {
+  min-height: 260px;
+  padding: 38px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border: 1px solid #299cff66;
+  border-radius: 15px;
+  background: linear-gradient(145deg,#102b45,#091827);
+}
+.city-market-box h3 { font-size: 25px; }
+.city-market-box p { color: #b5c8da; line-height: 2; }
+
+.city-menu {
+  margin-top: 22px;
+  padding: 28px;
+  border: 1px solid #299cff66;
+  border-radius: 14px;
+  background: #0c1b2d;
+}
+.city-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+.city-menu-grid a {
+  padding: 20px;
+  border: 1px solid #20364d;
+  border-radius: 10px;
+  background: #10243a;
+}
+.city-menu-grid a:hover { border-color: #299cff; }
+@media(max-width:650px) {
+  .city-menu-grid { grid-template-columns: 1fr; }
+  .city-market-box { padding: 24px; }
+}
+</style>
+
+<script>
+(() => {
+  const form = document.getElementById('wlForm');
+  const section = document.getElementById('whitelist');
+  const status = document.getElementById('botStatus');
+
+  // สถานะ Discord ด้านบน
+  async function updateConnectButton() {
+    try {
+      const result = await api('/api/me');
+      if (result.user) {
+        status.classList.add('connected');
+        status.innerHTML = '<i></i> เชื่อมต่อแล้ว';
+      }
+    } catch {
+      status.classList.remove('connected');
+    }
+  }
+  updateConnectButton();
+
+  // บันทึกแบบร่างใบสมัครในเครื่อง
+  const fields = form.querySelectorAll('input, textarea');
+  fields.forEach(field => {
+    const key = 'pulse_draft_' + field.name;
+    const saved = localStorage.getItem(key);
+    if (saved && !field.value) field.value = saved;
+    field.addEventListener('input', () => {
+      localStorage.setItem(key, field.value);
+    });
+  });
+
+  // หน้าร้านค้าแบบช่องใหญ่
+  const shop = document.querySelector('#shop .cards');
+  if (shop) {
+    shop.innerHTML = `
+      <article class="city-market-box">
+        <span class="badge">CITY MARKET / 05</span>
+        <h3>สินค้าและบริการต่าง ๆ</h3>
+        <p>
+          ต้องการซื้อสินค้า สกิน หรือสอบถามรายละเอียดต่าง ๆ
+          สามารถติดต่อทีมงานได้ทาง Discord
+        </p>
+        <p>
+          รายการสินค้าและประกาศขายทั้งหมด
+          จะประกาศผ่าน Discord ของเมืองโดยตรง
+        </p>
+        <div>
+          <a class="btn" href="${CONFIG.DISCORD_INVITE}"
+             target="_blank" rel="noopener">ติดต่อผ่าน Discord ↗</a>
+        </div>
+      </article>`;
+  }
+
+  // ส่งใบสมัครและเปลี่ยนไปหน้าเมนูเมือง
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+
+    const out = document.getElementById('wlResult');
+
+    if (!currentDiscordUser) {
+      out.textContent = 'กรุณาเชื่อมต่อ Discord ก่อนส่งใบสมัคร';
+      return;
+    }
+
+    if (!form.reportValidity()) return;
+
+    out.textContent = 'กำลังส่งใบสมัคร...';
+
+    try {
+      const data = Object.fromEntries(new FormData(form));
+      const result = await api('/api/whitelist', {
+        method: 'POST',
+        body: JSON.stringify(data)
+      });
+
+      // บันทึกสถานะในเบราว์เซอร์หลัง API ตอบว่าส่งสำเร็จ
+      localStorage.setItem(
+        'pulse_application_submitted',
+        JSON.stringify({
+          applicationId: result.applicationId,
+          submitted: true
+        })
+      );
+
+      fields.forEach(field => {
+        localStorage.removeItem('pulse_draft_' + field.name);
+      });
+
+      // ซ่อนใบสมัคร
+      section.style.display = 'none';
+
+      // เปิดหน้าเมนูเมือง
+      let menu = document.getElementById('cityMenu');
+      if (!menu) {
+        menu = document.createElement('section');
+        menu.id = 'cityMenu';
+        menu.innerHTML = `
+          <div class="wrap">
+            <div class="kicker">PULSE TOWN / CITY MENU</div>
+            <h2>ยินดีต้อนรับสู่เมือง</h2>
+            <p class="muted">
+              ส่งใบสมัครเรียบร้อยแล้ว รอเจ้าหน้าที่ตรวจสอบ
+            </p>
+            <div class="city-menu">
+              <h3>เมนูเมือง</h3>
+              <div class="city-menu-grid">
+                <a href="#rules">⚖ อ่านกฎเมือง</a>
+                <a href="#guide">▣ คู่มือผู้เล่น</a>
+                <a href="#news">✦ ข่าวสารเมือง</a>
+                <a href="#shop">◇ ร้านค้าเมือง</a>
+                <a href="#discord">♧ ติดต่อ Discord</a>
+                <a href="#home">⌂ หน้าแรก</a>
+              </div>
+            </div>
+          </div>`;
+        document.querySelector('main').appendChild(menu);
+      }
+
+      menu.style.display = 'block';
+      menu.scrollIntoView({ behavior: 'smooth' });
+
+    } catch (error) {
+      out.textContent = 'ส่งใบสมัครไม่สำเร็จ: ' + error.message;
+    }
+  }, true);
+})();
+</script>
