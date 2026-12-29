@@ -1,6 +1,7 @@
 
 <style>
-/* PULSE TOWN UPDATE */
+/* PULSE TOWN - SAFE UPDATE */
+
 .status.connected {
   background: #103b2b;
   border: 1px solid #27c879;
@@ -8,6 +9,7 @@
   border-radius: 20px;
   padding: 9px 14px;
 }
+
 .status.connected i {
   background: #39df8b !important;
 }
@@ -21,8 +23,13 @@
   border: 1px solid #299cff66;
   border-radius: 15px;
   background: linear-gradient(145deg,#102b45,#091827);
+  box-sizing: border-box;
 }
-.city-market-box h3 { font-size: 25px; }
+
+.city-market-box h3 {
+  font-size: 25px;
+}
+
 .city-market-box p {
   color: #b5c8da;
   line-height: 2;
@@ -34,237 +41,368 @@
   border: 1px solid #299cff66;
   border-radius: 14px;
   background: #0c1b2d;
+  box-sizing: border-box;
 }
+
 .city-menu-grid {
   display: grid;
   grid-template-columns: repeat(2,minmax(0,1fr));
   gap: 12px;
   margin-top: 18px;
 }
+
 .city-menu-grid a {
+  display: block;
   padding: 20px;
   border: 1px solid #20364d;
   border-radius: 10px;
   background: #10243a;
+  color: #fff;
+  text-decoration: none;
+  transition: .2s;
 }
-.city-menu-grid a:hover { border-color: #299cff; }
+
+.city-menu-grid a:hover {
+  border-color: #299cff;
+  transform: translateY(-2px);
+}
+
+.city-menu[hidden] {
+  display: none !important;
+}
 
 @media(max-width:650px) {
-  .city-menu-grid { grid-template-columns: 1fr; }
-  .city-market-box { padding: 24px; }
+  .city-menu-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .city-market-box {
+    padding: 24px;
+  }
 }
 </style>
 
 <script>
 (() => {
-  const form = document.getElementById('wlForm');
-  const section = document.getElementById('whitelist');
-  const status = document.getElementById('botStatus');
-  const resultBox = document.getElementById('wlResult');
+  'use strict';
 
   const SUBMITTED_KEY = 'pulse_application_submitted';
+
   let currentUser = null;
   let submitting = false;
 
-  const fields = form
-    ? form.querySelectorAll('input, textarea')
-    : [];
+  function initPulseTown() {
+    const form = document.getElementById('wlForm');
+    const section = document.getElementById('whitelist');
+    const status = document.getElementById('botStatus');
+    const resultBox = document.getElementById('wlResult');
 
-  function showResult(message) {
-    if (resultBox) resultBox.textContent = message;
-  }
+    const fields = form
+      ? form.querySelectorAll('input, textarea')
+      : [];
 
-  // สถานะ Discord
-  async function updateConnectButton() {
-    if (!status) return;
-
-    try {
-      const result = await api('/api/me');
-      currentUser = result?.user || null;
-
-      if (currentUser) {
-        status.classList.add('connected');
-        status.innerHTML = '<i></i> เชื่อมต่อแล้ว';
-      } else {
-        status.classList.remove('connected');
-        status.textContent = 'ยังไม่ได้เชื่อมต่อ Discord';
+    function showResult(message) {
+      if (resultBox) {
+        resultBox.textContent = message;
       }
-    } catch {
-      currentUser = null;
-      status.classList.remove('connected');
-    }
-  }
-
-  // เมนูเมือง
-  function showCityMenu(message = 'ส่งใบสมัครเรียบร้อยแล้ว รอเจ้าหน้าที่ตรวจสอบ') {
-    let menu = document.getElementById('cityMenu');
-
-    if (!menu) {
-      menu = document.createElement('section');
-      menu.id = 'cityMenu';
-
-      menu.innerHTML = `
-        <div class="wrap">
-          <div class="kicker">PULSE TOWN / CITY MENU</div>
-          <h2>ยินดีต้อนรับสู่เมือง</h2>
-          <p class="muted" id="cityMenuMessage"></p>
-
-          <div class="city-menu">
-            <h3>เมนูเมือง</h3>
-            <div class="city-menu-grid">
-              <a href="#rules">⚖ อ่านกฎเมือง</a>
-              <a href="#guide">▣ คู่มือผู้เล่น</a>
-              <a href="#news">✦ ข่าวสารเมือง</a>
-              <a href="#shop">◇ ร้านค้าเมือง</a>
-              <a href="#discord">♧ ติดต่อ Discord</a>
-              <a href="#home">⌂ หน้าแรก</a>
-            </div>
-          </div>
-        </div>
-      `;
-
-      const main = document.querySelector('main');
-      if (main) main.appendChild(menu);
     }
 
-    const messageBox = document.getElementById('cityMenuMessage');
-    if (messageBox) messageBox.textContent = message;
-
-    menu.style.display = 'block';
-  }
-
-  function restoreSubmittedApplication() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(SUBMITTED_KEY) || 'null');
-
-      if (saved?.submitted) {
-        if (section) section.style.display = 'none';
-        showCityMenu();
+    // ตรวจสอบ API ก่อนเรียกใช้งาน
+    async function safeApi(path, options = {}) {
+      if (typeof window.api === 'function') {
+        return await window.api(path, options);
       }
-    } catch {
-      localStorage.removeItem(SUBMITTED_KEY);
-    }
-  }
 
-  // กู้คืนแบบร่าง
-  fields.forEach(field => {
-    if (!field.name) return;
+      if (typeof window.CONFIG === 'undefined') {
+        throw new Error('ไม่พบการตั้งค่าระบบเว็บไซต์');
+      }
 
-    const key = 'pulse_draft_' + field.name;
-    const saved = localStorage.getItem(key);
-
-    if (saved && !field.value) {
-      field.value = saved;
-    }
-
-    field.addEventListener('input', () => {
-      localStorage.setItem(key, field.value);
-    });
-  });
-
-  // ร้านค้าเมือง
-  const shop = document.querySelector('#shop .cards');
-
-  if (shop) {
-    shop.innerHTML = `
-      <article class="city-market-box">
-        <span class="badge">CITY MARKET / 05</span>
-        <h3>สินค้าและบริการต่าง ๆ</h3>
-        <p>
-          ต้องการซื้อสินค้า สกิน หรือสอบถามรายละเอียดต่าง ๆ
-          สามารถติดต่อทีมงานได้ทาง Discord
-        </p>
-        <p>
-          รายการสินค้าและประกาศขายทั้งหมด
-          จะประกาศผ่าน Discord ของเมืองโดยตรง
-        </p>
-        <div>
-          <a class="btn" href="${CONFIG.DISCORD_INVITE}"
-             target="_blank" rel="noopener">
-             ติดต่อผ่าน Discord ↗
-          </a>
-        </div>
-      </article>
-    `;
-  }
-
-  // ส่งใบสมัคร
-  if (form) {
-    form.addEventListener('submit', async event => {
-      event.preventDefault();
-      event.stopImmediatePropagation();
-
-      if (submitting) return;
-
-      if (!currentUser) {
-        await updateConnectButton();
-
-        if (!currentUser) {
-          showResult('กรุณาเชื่อมต่อ Discord ก่อนส่งใบสมัคร');
-          return;
+      const response = await fetch(path, {
+        credentials: 'include',
+        ...options,
+        headers: {
+          'Content-Type': 'application/json',
+          ...(options.headers || {})
         }
+      });
+
+      const result = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        throw new Error(result.error || 'เชื่อมต่อเซิร์ฟเวอร์ไม่สำเร็จ');
       }
 
-      if (!form.reportValidity()) return;
+      return result;
+    }
 
-      if (localStorage.getItem(SUBMITTED_KEY)) {
-        if (section) section.style.display = 'none';
-        showCityMenu();
-        return;
-      }
-
-      submitting = true;
-
-      const submitButton = form.querySelector('[type="submit"]');
-      if (submitButton) submitButton.disabled = true;
-
-      showResult('กำลังส่งใบสมัคร...');
+    // สถานะ Discord
+    async function updateConnectButton() {
+      if (!status) return;
 
       try {
-        const data = Object.fromEntries(new FormData(form));
+        const result = await safeApi('/api/me');
+        currentUser = result?.user || null;
 
-        const response = await api('/api/whitelist', {
-          method: 'POST',
-          body: JSON.stringify(data)
-        });
-
-        if (!response?.ok && !response?.applicationId) {
-          throw new Error(response?.error || 'ระบบไม่ยืนยันการส่งใบสมัคร');
+        if (currentUser) {
+          status.classList.add('connected');
+          status.innerHTML = '<i></i> เชื่อมต่อแล้ว';
+        } else {
+          status.classList.remove('connected');
+          status.textContent = 'ยังไม่ได้เชื่อมต่อ Discord';
         }
+      } catch (error) {
+        currentUser = null;
+        status.classList.remove('connected');
+        status.textContent = 'ไม่สามารถตรวจสอบ Discord ได้';
+        console.error('[PULSE TOWN] Discord:', error);
+      }
+    }
 
-        localStorage.setItem(
-          SUBMITTED_KEY,
-          JSON.stringify({
-            applicationId: response.applicationId,
-            submitted: true
-          })
+    // ลิงก์ Discord
+    function getDiscordInvite() {
+      return window.CONFIG?.DISCORD_INVITE || '#discord';
+    }
+
+    // เมนูเมือง
+    function showCityMenu(message) {
+      let menu = document.getElementById('cityMenu');
+
+      if (!menu) {
+        menu = document.createElement('section');
+        menu.id = 'cityMenu';
+
+        menu.innerHTML = `
+          <div class="wrap">
+            <div class="kicker">PULSE TOWN / CITY MENU</div>
+            <h2>ยินดีต้อนรับสู่เมือง</h2>
+            <p class="muted" id="cityMenuMessage"></p>
+
+            <div class="city-menu">
+              <h3>เมนูเมือง</h3>
+
+              <div class="city-menu-grid">
+                <a href="#rules">⚖ อ่านกฎเมือง</a>
+                <a href="#guide">▣ คู่มือผู้เล่น</a>
+                <a href="#news">✦ ข่าวสารเมือง</a>
+                <a href="#shop">◇ ร้านค้าเมือง</a>
+                <a href="${getDiscordInvite()}" target="_blank" rel="noopener">
+                  ♧ ติดต่อ Discord
+                </a>
+                <a href="#home">⌂ หน้าแรก</a>
+              </div>
+            </div>
+          </div>
+        `;
+
+        const main = document.querySelector('main');
+
+        if (main) {
+          main.appendChild(menu);
+        } else {
+          document.body.appendChild(menu);
+        }
+      }
+
+      const messageBox =
+        document.getElementById('cityMenuMessage');
+
+      if (messageBox) {
+        messageBox.textContent =
+          message || 'ส่งใบสมัครเรียบร้อยแล้ว รอเจ้าหน้าที่ตรวจสอบ';
+      }
+
+      menu.style.display = 'block';
+    }
+
+    // กู้คืนสถานะใบสมัคร
+    function restoreSubmittedApplication() {
+      try {
+        const saved = JSON.parse(
+          localStorage.getItem(SUBMITTED_KEY) || 'null'
         );
 
-        fields.forEach(field => {
-          if (field.name) {
-            localStorage.removeItem('pulse_draft_' + field.name);
+        if (saved?.submitted) {
+          if (section) {
+            section.style.display = 'none';
           }
-        });
 
-        if (section) section.style.display = 'none';
+          showCityMenu();
+        }
+      } catch (error) {
+        console.error('[PULSE TOWN] Restore:', error);
+      }
+    }
 
-        showCityMenu();
+    // กู้คืนแบบร่าง
+    fields.forEach(field => {
+      if (!field.name) return;
 
-        const menu = document.getElementById('cityMenu');
-        if (menu) {
-          menu.scrollIntoView({ behavior: 'smooth' });
+      try {
+        const key = 'pulse_draft_' + field.name;
+        const saved = localStorage.getItem(key);
+
+        if (saved && !field.value) {
+          field.value = saved;
         }
 
+        field.addEventListener('input', () => {
+          try {
+            localStorage.setItem(key, field.value);
+          } catch (error) {
+            console.warn('บันทึกแบบร่างไม่ได้', error);
+          }
+        });
       } catch (error) {
-        showResult('ส่งใบสมัครไม่สำเร็จ: ' + error.message);
-        submitting = false;
-
-        if (submitButton) submitButton.disabled = false;
+        console.warn('Draft error:', error);
       }
-    }, true);
+    });
+
+    // ร้านค้าเมือง
+    const shop = document.querySelector('#shop .cards');
+
+    if (shop) {
+      shop.innerHTML = `
+        <article class="city-market-box">
+          <span class="badge">CITY MARKET / 05</span>
+
+          <h3>สินค้าและบริการต่าง ๆ</h3>
+
+          <p>
+            ต้องการซื้อสินค้า สกิน หรือสอบถามรายละเอียดต่าง ๆ
+            สามารถติดต่อทีมงานได้ทาง Discord
+          </p>
+
+          <p>
+            รายการสินค้าและประกาศขายทั้งหมด
+            จะประกาศผ่าน Discord ของเมืองโดยตรง
+          </p>
+
+          <div>
+            <a class="btn"
+               href="${getDiscordInvite()}"
+               target="_blank"
+               rel="noopener">
+              ติดต่อผ่าน Discord ↗
+            </a>
+          </div>
+        </article>
+      `;
+    }
+
+    // ส่งใบสมัคร
+    if (form) {
+      form.addEventListener('submit', async event => {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+
+        if (submitting) return;
+
+        if (!form.reportValidity()) return;
+
+        if (!currentUser) {
+          await updateConnectButton();
+
+          if (!currentUser) {
+            showResult('กรุณาเชื่อมต่อ Discord ก่อนส่งใบสมัคร');
+            return;
+          }
+        }
+
+        try {
+          const saved = JSON.parse(
+            localStorage.getItem(SUBMITTED_KEY) || 'null'
+          );
+
+          if (saved?.submitted) {
+            if (section) section.style.display = 'none';
+            showCityMenu();
+            return;
+          }
+        } catch (error) {
+          console.warn('Application state:', error);
+        }
+
+        submitting = true;
+
+        const submitButton =
+          form.querySelector('[type="submit"]');
+
+        if (submitButton) {
+          submitButton.disabled = true;
+        }
+
+        showResult('กำลังส่งใบสมัคร...');
+
+        try {
+          const data = Object.fromEntries(
+            new FormData(form)
+          );
+
+          const response = await safeApi('/api/whitelist', {
+            method: 'POST',
+            body: JSON.stringify(data)
+          });
+
+          if (!response?.ok && !response?.applicationId) {
+            throw new Error(
+              response?.error || 'ระบบไม่ยืนยันการส่งใบสมัคร'
+            );
+          }
+
+          localStorage.setItem(
+            SUBMITTED_KEY,
+            JSON.stringify({
+              applicationId: response.applicationId,
+              submitted: true
+            })
+          );
+
+          fields.forEach(field => {
+            if (field.name) {
+              localStorage.removeItem(
+                'pulse_draft_' + field.name
+              );
+            }
+          });
+
+          if (section) {
+            section.style.display = 'none';
+          }
+
+          showCityMenu(
+            'ส่งใบสมัครเรียบร้อยแล้ว รอเจ้าหน้าที่ตรวจสอบ'
+          );
+
+          document.getElementById('cityMenu')
+            ?.scrollIntoView({ behavior: 'smooth' });
+
+        } catch (error) {
+          showResult(
+            'ส่งใบสมัครไม่สำเร็จ: ' + error.message
+          );
+
+          console.error('[PULSE TOWN] Whitelist:', error);
+
+        } finally {
+          submitting = false;
+
+          if (submitButton) {
+            submitButton.disabled = false;
+          }
+        }
+      }, true);
+    }
+
+    updateConnectButton();
+    restoreSubmittedApplication();
   }
 
-  updateConnectButton();
-  restoreSubmittedApplication();
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initPulseTown, {
+      once: true
+    });
+  } else {
+    initPulseTown();
+  }
 })();
 </script>
