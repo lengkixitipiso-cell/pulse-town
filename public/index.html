@@ -26,14 +26,8 @@
   box-sizing: border-box;
 }
 
-.city-market-box h3 {
-  font-size: 25px;
-}
-
-.city-market-box p {
-  color: #b5c8da;
-  line-height: 2;
-}
+.city-market-box h3 { font-size: 25px; }
+.city-market-box p { color: #b5c8da; line-height: 2; }
 
 .city-menu {
   margin-top: 22px;
@@ -67,24 +61,18 @@
   transform: translateY(-2px);
 }
 
-.city-menu[hidden] {
-  display: none !important;
-}
-
 @media(max-width:650px) {
-  .city-menu-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .city-market-box {
-    padding: 24px;
-  }
+  .city-menu-grid { grid-template-columns: 1fr; }
+  .city-market-box { padding: 24px; }
 }
 </style>
 
 <script>
 (() => {
   'use strict';
+
+  if (window.__PULSE_TOWN_UPDATE_LOADED__) return;
+  window.__PULSE_TOWN_UPDATE_LOADED__ = true;
 
   const SUBMITTED_KEY = 'pulse_application_submitted';
 
@@ -97,32 +85,33 @@
     const status = document.getElementById('botStatus');
     const resultBox = document.getElementById('wlResult');
 
+    if (!form && !status) return;
+
     const fields = form
       ? form.querySelectorAll('input, textarea')
       : [];
 
+    const config = window.CONFIG || {};
+
     function showResult(message) {
-      if (resultBox) {
-        resultBox.textContent = message;
-      }
+      if (resultBox) resultBox.textContent = message;
     }
 
-    // ตรวจสอบ API ก่อนเรียกใช้งาน
     async function safeApi(path, options = {}) {
+      // รองรับ API เดิมที่ประกาศเป็น window.api
       if (typeof window.api === 'function') {
         return await window.api(path, options);
       }
 
-      if (typeof window.CONFIG === 'undefined') {
-        throw new Error('ไม่พบการตั้งค่าระบบเว็บไซต์');
-      }
+      // รองรับ CONFIG เดิมที่ประกาศเป็นตัวแปร global
+      const baseUrl = config.API_BASE_URL || '';
 
-      const response = await fetch(path, {
+      const response = await fetch(baseUrl + path, {
         credentials: 'include',
         ...options,
         headers: {
-          'Content-Type': 'application/json',
-          ...(options.headers || {})
+          ...(options.headers || {}),
+          ...(options.body ? {'Content-Type': 'application/json'} : {})
         }
       });
 
@@ -135,7 +124,6 @@
       return result;
     }
 
-    // สถานะ Discord
     async function updateConnectButton() {
       if (!status) return;
 
@@ -158,12 +146,10 @@
       }
     }
 
-    // ลิงก์ Discord
     function getDiscordInvite() {
-      return window.CONFIG?.DISCORD_INVITE || '#discord';
+      return config.DISCORD_INVITE || '#discord';
     }
 
-    // เมนูเมือง
     function showCityMenu(message) {
       let menu = document.getElementById('cityMenu');
 
@@ -176,56 +162,39 @@
             <div class="kicker">PULSE TOWN / CITY MENU</div>
             <h2>ยินดีต้อนรับสู่เมือง</h2>
             <p class="muted" id="cityMenuMessage"></p>
-
             <div class="city-menu">
               <h3>เมนูเมือง</h3>
-
               <div class="city-menu-grid">
                 <a href="#rules">⚖ อ่านกฎเมือง</a>
                 <a href="#guide">▣ คู่มือผู้เล่น</a>
                 <a href="#news">✦ ข่าวสารเมือง</a>
                 <a href="#shop">◇ ร้านค้าเมือง</a>
-                <a href="${getDiscordInvite()}" target="_blank" rel="noopener">
-                  ♧ ติดต่อ Discord
-                </a>
+                <a href="${getDiscordInvite()}" target="_blank" rel="noopener">♧ ติดต่อ Discord</a>
                 <a href="#home">⌂ หน้าแรก</a>
               </div>
             </div>
           </div>
         `;
 
-        const main = document.querySelector('main');
-
-        if (main) {
-          main.appendChild(menu);
-        } else {
-          document.body.appendChild(menu);
-        }
+        (document.querySelector('main') || document.body).appendChild(menu);
       }
 
-      const messageBox =
-        document.getElementById('cityMenuMessage');
-
+      const messageBox = document.getElementById('cityMenuMessage');
       if (messageBox) {
         messageBox.textContent =
           message || 'ส่งใบสมัครเรียบร้อยแล้ว รอเจ้าหน้าที่ตรวจสอบ';
       }
 
+      menu.hidden = false;
       menu.style.display = 'block';
     }
 
-    // กู้คืนสถานะใบสมัคร
     function restoreSubmittedApplication() {
       try {
-        const saved = JSON.parse(
-          localStorage.getItem(SUBMITTED_KEY) || 'null'
-        );
+        const saved = JSON.parse(localStorage.getItem(SUBMITTED_KEY) || 'null');
 
         if (saved?.submitted) {
-          if (section) {
-            section.style.display = 'none';
-          }
-
+          if (section) section.style.display = 'none';
           showCityMenu();
         }
       } catch (error) {
@@ -233,7 +202,6 @@
       }
     }
 
-    // กู้คืนแบบร่าง
     fields.forEach(field => {
       if (!field.name) return;
 
@@ -241,15 +209,13 @@
         const key = 'pulse_draft_' + field.name;
         const saved = localStorage.getItem(key);
 
-        if (saved && !field.value) {
-          field.value = saved;
-        }
+        if (saved && !field.value) field.value = saved;
 
         field.addEventListener('input', () => {
           try {
             localStorage.setItem(key, field.value);
           } catch (error) {
-            console.warn('บันทึกแบบร่างไม่ได้', error);
+            console.warn('Draft error:', error);
           }
         });
       } catch (error) {
@@ -257,31 +223,17 @@
       }
     });
 
-    // ร้านค้าเมือง
     const shop = document.querySelector('#shop .cards');
 
     if (shop) {
       shop.innerHTML = `
         <article class="city-market-box">
           <span class="badge">CITY MARKET / 05</span>
-
           <h3>สินค้าและบริการต่าง ๆ</h3>
-
-          <p>
-            ต้องการซื้อสินค้า สกิน หรือสอบถามรายละเอียดต่าง ๆ
-            สามารถติดต่อทีมงานได้ทาง Discord
-          </p>
-
-          <p>
-            รายการสินค้าและประกาศขายทั้งหมด
-            จะประกาศผ่าน Discord ของเมืองโดยตรง
-          </p>
-
+          <p>ต้องการซื้อสินค้า สกิน หรือสอบถามรายละเอียดต่าง ๆ สามารถติดต่อทีมงานได้ทาง Discord</p>
+          <p>รายการสินค้าและประกาศขายทั้งหมด จะประกาศผ่าน Discord ของเมืองโดยตรง</p>
           <div>
-            <a class="btn"
-               href="${getDiscordInvite()}"
-               target="_blank"
-               rel="noopener">
+            <a class="btn" href="${getDiscordInvite()}" target="_blank" rel="noopener">
               ติดต่อผ่าน Discord ↗
             </a>
           </div>
@@ -289,15 +241,14 @@
       `;
     }
 
-    // ส่งใบสมัคร
-    if (form) {
+    if (form && !form.dataset.pulseHandlerAttached) {
+      form.dataset.pulseHandlerAttached = 'true';
+
       form.addEventListener('submit', async event => {
         event.preventDefault();
         event.stopImmediatePropagation();
 
-        if (submitting) return;
-
-        if (!form.reportValidity()) return;
+        if (submitting || !form.reportValidity()) return;
 
         if (!currentUser) {
           await updateConnectButton();
@@ -309,9 +260,7 @@
         }
 
         try {
-          const saved = JSON.parse(
-            localStorage.getItem(SUBMITTED_KEY) || 'null'
-          );
+          const saved = JSON.parse(localStorage.getItem(SUBMITTED_KEY) || 'null');
 
           if (saved?.submitted) {
             if (section) section.style.display = 'none';
@@ -324,19 +273,13 @@
 
         submitting = true;
 
-        const submitButton =
-          form.querySelector('[type="submit"]');
-
-        if (submitButton) {
-          submitButton.disabled = true;
-        }
+        const submitButton = form.querySelector('[type="submit"]');
+        if (submitButton) submitButton.disabled = true;
 
         showResult('กำลังส่งใบสมัคร...');
 
         try {
-          const data = Object.fromEntries(
-            new FormData(form)
-          );
+          const data = Object.fromEntries(new FormData(form));
 
           const response = await safeApi('/api/whitelist', {
             method: 'POST',
@@ -344,51 +287,33 @@
           });
 
           if (!response?.ok && !response?.applicationId) {
-            throw new Error(
-              response?.error || 'ระบบไม่ยืนยันการส่งใบสมัคร'
-            );
+            throw new Error(response?.error || 'ระบบไม่ยืนยันการส่งใบสมัคร');
           }
 
-          localStorage.setItem(
-            SUBMITTED_KEY,
-            JSON.stringify({
-              applicationId: response.applicationId,
-              submitted: true
-            })
-          );
+          localStorage.setItem(SUBMITTED_KEY, JSON.stringify({
+            applicationId: response.applicationId || null,
+            submitted: true
+          }));
 
           fields.forEach(field => {
-            if (field.name) {
-              localStorage.removeItem(
-                'pulse_draft_' + field.name
-              );
-            }
+            if (field.name) localStorage.removeItem('pulse_draft_' + field.name);
           });
 
-          if (section) {
-            section.style.display = 'none';
-          }
+          if (section) section.style.display = 'none';
 
-          showCityMenu(
-            'ส่งใบสมัครเรียบร้อยแล้ว รอเจ้าหน้าที่ตรวจสอบ'
-          );
+          showCityMenu('ส่งใบสมัครเรียบร้อยแล้ว รอเจ้าหน้าที่ตรวจสอบ');
 
-          document.getElementById('cityMenu')
-            ?.scrollIntoView({ behavior: 'smooth' });
+          document.getElementById('cityMenu')?.scrollIntoView({
+            behavior: 'smooth'
+          });
 
         } catch (error) {
-          showResult(
-            'ส่งใบสมัครไม่สำเร็จ: ' + error.message
-          );
-
+          showResult('ส่งใบสมัครไม่สำเร็จ: ' + error.message);
           console.error('[PULSE TOWN] Whitelist:', error);
 
         } finally {
           submitting = false;
-
-          if (submitButton) {
-            submitButton.disabled = false;
-          }
+          if (submitButton) submitButton.disabled = false;
         }
       }, true);
     }
@@ -398,9 +323,7 @@
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initPulseTown, {
-      once: true
-    });
+    document.addEventListener('DOMContentLoaded', initPulseTown, { once: true });
   } else {
     initPulseTown();
   }
